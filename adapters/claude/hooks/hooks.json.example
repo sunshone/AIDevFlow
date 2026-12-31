@@ -1,0 +1,18 @@
+{
+  "_comment": "Example Claude Code hook configuration (merge into project .claude/settings.json as appropriate). Optional.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|clear|compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash .aiwf/workflow/adapters/claude/hooks/session-start",
+            "shell": "bash",
+            "async": false
+          }
+        ]
+      }
+    ]
+  }
+}

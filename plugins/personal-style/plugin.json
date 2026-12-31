@@ -1,0 +1,18 @@
+{
+  "id": "personal-style",
+  "name": "个人风格默认规则",
+  "version": "1.0.0",
+  "core": ">=1.0 <2.0",
+  "kind": "style",
+  "stages": [
+    "intake",
+    "spec",
+    "design",
+    "implement",
+    "verify",
+    "retro"
+  ],
+  "when": {},
+  "skill": "SKILL.md",
+  "optional": true
+}

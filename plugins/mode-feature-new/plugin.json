@@ -1,0 +1,59 @@
+{
+  "id": "mode-feature-new",
+  "name": "功能新实现模式",
+  "version": "1.0.0",
+  "core": ">=1.0 <2.0",
+  "kind": "constraint",
+  "task_modes": [
+    "feature-new"
+  ],
+  "stages": [
+    "intake",
+    "spec",
+    "design",
+    "implement",
+    "verify",
+    "retro"
+  ],
+  "when": {
+    "mode": "feature-new"
+  },
+  "required_artifacts": [
+    "SPEC.md",
+    "DESIGN.md",
+    "IMPLEMENTATION.md",
+    "VERIFY.md"
+  ],
+  "stage_policy": {
+    "feature-new": {
+      "spec": "full",
+      "design": "full"
+    }
+  },
+  "skill": "SKILL.md",
+  "checks": [
+    {
+      "id": "card-verified",
+      "type": "checklist",
+      "file": "checklists/card.md",
+      "stages": [
+        "intake",
+        "spec"
+      ],
+      "severity": "blocker"
+    },
+    {
+      "id": "card-verified-script",
+      "type": "script",
+      "file": "scripts/check-card.sh",
+      "stages": [
+        "spec",
+        "design"
+      ],
+      "severity": "blocker"
+    }
+  ],
+  "scripts": [
+    "scripts/check-card.sh"
+  ]
+}

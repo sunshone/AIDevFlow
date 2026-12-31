@@ -1,0 +1,13 @@
+{
+  "id": "gfv-expression-guard",
+  "name": "GFV 表达式注册与复用约束",
+  "version": "1.0.0",
+  "core": ">=1.0 <2.0",
+  "kind": "constraint",
+  "stages": ["design", "implement", "verify"],
+  "when": { "project": "gfv", "tags": ["expression-development"] },
+  "skill": "SKILL.md",
+  "checks": [
+    { "id": "expression-boundary", "type": "checklist", "file": "checklists/expression.md", "stages": ["design", "implement", "verify"], "severity": "blocker" }
+  ]
+}

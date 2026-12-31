@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# Optional Claude Code SessionStart hook: inject using-ai-dev-flow skill text.
+set -euo pipefail
+skill="$(pwd)/.aiwf/workflow/skills/using-ai-dev-flow/SKILL.md"
+[ -r "$skill" ] || exit 0
+python3 - "$skill" <<'PY'
+import json, sys
+text = open(sys.argv[1], encoding="utf-8").read()
+ctx = "<EXTREMELY_IMPORTANT>\nAIDevFlow 已安装。开工先遵循以下技能并读取任务状态：\n\n" + text + "\n</EXTREMELY_IMPORTANT>"
+print(json.dumps({"hookSpecificOutput": {"hookEventName": "SessionStart", "additionalContext": ctx}}, ensure_ascii=False))
+PY

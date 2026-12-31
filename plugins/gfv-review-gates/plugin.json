@@ -1,0 +1,13 @@
+{
+  "id": "gfv-review-gates",
+  "name": "GFV 评审门禁检查清单",
+  "version": "1.0.0",
+  "core": ">=1.0 <2.0",
+  "kind": "check",
+  "stages": ["design", "implement", "verify"],
+  "when": { "project": "gfv" },
+  "skill": "SKILL.md",
+  "checks": [
+    { "id": "review-gates", "type": "checklist", "file": "checklists/gates.md", "stages": ["design", "implement", "verify"], "severity": "blocker" }
+  ]
+}

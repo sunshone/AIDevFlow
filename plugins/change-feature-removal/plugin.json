@@ -1,0 +1,18 @@
+{
+  "id": "change-feature-removal",
+  "name": "功能去除子模式规则",
+  "version": "1.0.0",
+  "core": ">=1.0 <2.0",
+  "kind": "constraint",
+  "stages": ["intake", "spec", "design", "implement", "verify", "retro"],
+  "when": { "mode": "feature-modify", "change_kind": "feature-removal" },
+  "required_artifacts": ["REMOVAL_CHECKLIST.md"],
+  "stage_policy": { "feature-modify": { "spec": "full", "design": "full" } },
+  "action_gates": [
+    { "id": "delete-scope", "action": "feature removal (delete code/registration/config/docs)", "confirm": "展示删除范围、影响与兼容说明并获用户显式确认" }
+  ],
+  "skill": "SKILL.md",
+  "checks": [
+    { "id": "removal-inventory", "type": "checklist", "file": "checklists/removal.md", "stages": ["spec", "design", "implement", "verify"], "severity": "blocker" }
+  ]
+}

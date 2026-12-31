@@ -1,0 +1,13 @@
+{
+  "id": "gfv-removal-check",
+  "name": "GFV 功能去除引用清理检查",
+  "version": "1.0.0",
+  "core": ">=1.0 <2.0",
+  "kind": "check",
+  "stages": ["implement", "verify"],
+  "when": { "project": "gfv", "change_kind": "feature-removal" },
+  "skill": "SKILL.md",
+  "checks": [
+    { "id": "gfv-dangling-refs", "type": "checklist", "file": "checklists/dangling-refs.md", "stages": ["implement", "verify"], "severity": "blocker" }
+  ]
+}

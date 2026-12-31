@@ -1,0 +1,13 @@
+{
+  "id": "commit-history-guard",
+  "name": "提交历史规则守卫",
+  "version": "1.0.0",
+  "core": ">=1.0 <2.0",
+  "kind": "check",
+  "stages": ["implement", "verify"],
+  "when": { "mode": "feature-modify" },
+  "skill": "SKILL.md",
+  "checks": [
+    { "id": "history-append-only", "type": "checklist", "file": "checklists/history.md", "stages": ["implement", "verify"], "severity": "blocker" }
+  ]
+}

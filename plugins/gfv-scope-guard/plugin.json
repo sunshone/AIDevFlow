@@ -1,0 +1,13 @@
+{
+  "id": "gfv-scope-guard",
+  "name": "GFV 修改边界与任务粒度约束",
+  "version": "1.0.0",
+  "core": ">=1.0 <2.0",
+  "kind": "constraint",
+  "stages": ["design", "implement", "verify"],
+  "when": { "project": "gfv", "tags": ["operator-development"] },
+  "skill": "SKILL.md",
+  "checks": [
+    { "id": "scope-boundary", "type": "checklist", "file": "checklists/scope.md", "stages": ["design", "implement", "verify"], "severity": "blocker" }
+  ]
+}

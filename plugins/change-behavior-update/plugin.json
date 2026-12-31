@@ -1,0 +1,16 @@
+{
+  "id": "change-behavior-update",
+  "name": "行为变更子模式规则",
+  "version": "1.0.0",
+  "core": ">=1.0 <2.0",
+  "kind": "constraint",
+  "stages": ["spec", "design", "implement", "verify", "retro"],
+  "when": { "mode": "feature-modify", "change_kind": "behavior-change" },
+  "required_artifacts": ["IMPACT_ANALYSIS.md"],
+  "stage_policy": { "feature-modify": { "spec": "light", "design": "light" } },
+  "skill": "SKILL.md",
+  "checks": [
+    { "id": "behavior-diff", "type": "checklist", "file": "checklists/behavior.md", "stages": ["spec", "design"], "severity": "blocker" },
+    { "id": "behavior-regression", "type": "checklist", "file": "checklists/behavior.md", "stages": ["verify"], "severity": "blocker" }
+  ]
+}

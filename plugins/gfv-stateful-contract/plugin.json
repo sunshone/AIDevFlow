@@ -1,0 +1,14 @@
+{
+  "id": "gfv-stateful-contract",
+  "name": "GFV 有状态算子实现契约对照",
+  "version": "1.0.0",
+  "core": ">=1.0 <2.0",
+  "kind": "knowledge",
+  "stages": ["spec", "design", "verify"],
+  "when": { "project": "gfv", "tags": ["stateful"] },
+  "skill": "SKILL.md",
+  "references": ["references/contract-pointer.md"],
+  "checks": [
+    { "id": "stateful-contract", "type": "checklist", "file": "checklists/contract.md", "stages": ["spec", "design", "verify"], "severity": "blocker" }
+  ]
+}
